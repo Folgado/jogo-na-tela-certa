@@ -1,0 +1,28 @@
+# Runs the tests on Windows and Linux. No test changes real screens.
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compile everything
+        run: python -m compileall -q tela_certa tests jogo_na_tela_certa.pyw
+      - name: Tests
+        run: python -m unittest discover -s tests -t . -v
