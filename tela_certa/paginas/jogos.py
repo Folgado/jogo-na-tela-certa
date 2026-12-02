@@ -260,6 +260,12 @@ class FormJogo(tk.Toplevel):
         if not any(x.chave == tela for x in self.app.telas):
             messagebox.showwarning(NOME, t("Choose a screen.", "Escolha uma tela."), parent=self)
             return
+        if not self.var_principal.get() and not self.var_desligar.get():
+            messagebox.showwarning(NOME, t("Tick at least one option under “While the game is open”. With both off, the program "
+                                           "doesn't change anything and the game opens wherever it wants.",
+                                           "Marque pelo menos uma opção em “Enquanto o jogo estiver aberto”. Com as duas "
+                                           "desmarcadas, o programa não muda nada e o jogo abre onde quiser."), parent=self)
+            return
         if proc and not D.processo_valido(proc):
             messagebox.showwarning(NOME, t("The program must be just a file name ending in .exe (e.g. eldenring.exe).",
                                            "O programa precisa ser só um nome de arquivo terminado em .exe (ex.: eldenring.exe)."),

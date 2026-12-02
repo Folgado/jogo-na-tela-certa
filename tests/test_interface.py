@@ -48,7 +48,17 @@ class Interface(unittest.TestCase):
             f.destroy()
             novo = J.FormJogo(app.paginas["jogos"], None, tipo="arquivo", alvo=r"C:\\Jogos\\x.exe", nome="X")
             app.update()
+            from tkinter import messagebox
+            avisos = []
+            messagebox.showwarning = lambda *a, **k: avisos.append(a)
+            novo.var_principal.set(False)
+            novo.var_desligar.set(False)
+            novo._salvar()                                   # as duas opções desmarcadas: não salva
+            assert avisos and len(D.Perfis().lista) == 1, (avisos, D.Perfis().lista)
             novo.destroy()
+            messagebox.askyesno = lambda *a, **k: False
+            app.jogar(dict(p, tornar_principal=False, desligar_outras=False))   # avisa e não começa partida
+            assert app.partida is None
             J.EscolherSteam(app.paginas["jogos"], [], lambda j: None).destroy()
             app.destroy()
             print("ok")

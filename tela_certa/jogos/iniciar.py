@@ -153,8 +153,10 @@ class Sessao:
                 if not self._esperar_resposta():
                     self._restaurar()
                     return
-        elif self.so_testar:
-            self._avisar("sem_mudanca")
+        else:
+            D.registrar(f"telas sem mudança para {self.perfil['nome']} (a tela já é a principal ou as opções estão desligadas)")
+            if self.so_testar:
+                self._avisar("sem_mudanca")
         if self.so_testar:
             return   # "Manter": continua mudado; "Restaurar minhas telas agora" desfaz (o pendente ficou guardado)
         if self.processo:
