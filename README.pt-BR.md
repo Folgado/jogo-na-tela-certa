@@ -19,10 +19,10 @@
 O Windows não tem a opção "abrir este jogo nesta tela", e cada jogo tem um truque diferente (ou nenhum). O jeito que funciona na maioria dos jogos é **tornar a tela certa a principal antes de abrir o jogo e voltar depois**. O Jogo na Tela Certa faz isso sozinho:
 
 1. 💾 **Guarda** como suas telas estão agora (qual é a principal, posições, resolução).
-2. 🖥 **Torna a tela escolhida a principal** (ou, para jogos teimosos, **desliga as outras** enquanto o jogo estiver aberto).
+2. 🖥 **Torna a tela escolhida a principal só enquanto o jogo estiver aberto** (ou, para jogos teimosos, **desliga as outras** nesse tempo).
 3. ▶ **Abre o jogo** (Steam, Epic, GOG, app Xbox, emuladores, qualquer `.exe` ou atalho).
 4. 👀 **Espera o jogo fechar** — só olhando o nome do programa na lista do Windows.
-5. ↩ **Devolve as telas como estavam** e avisa: "Suas telas voltaram como estavam".
+5. ↩ **Devolve as telas como estavam**: a sua tela principal de antes volta a ser a principal e as telas desligadas voltam a ligar. Ele avisa: "Suas telas voltaram como estavam".
 
 Mais:
 
@@ -70,7 +70,7 @@ Primeira vez: abra o programa → **Minhas telas** → **Identificar** → **Meu
 
 ## Perguntas frequentes
 
-**Funciona com jogos que têm anticheat?** Sim. O programa não toca no jogo: não abre o processo, não lê memória, não injeta nada, não move a janela do jogo e não mexe nos arquivos dele. Ele só troca a tela principal do Windows (como você faria em Configurações) e olha o **nome** do programa na lista de programas abertos.
+**Funciona com jogos que têm anticheat?** Sim. Do jeito padrão, o programa não toca no jogo: não abre o processo, não lê memória, não injeta nada e não mexe nos arquivos dele. Ele só troca a tela principal do Windows (como você faria em Configurações) e olha o **nome** do programa na lista de programas abertos. A única exceção é a opção **"Mover a janela do jogo"**, que vem desligada: ela move a janela do jogo (como arrastar com o mouse), então **não use essa opção em jogos online com anticheat**.
 
 **Precisa de administrador?** Não. Nada no programa pede administrador.
 
@@ -78,7 +78,7 @@ Primeira vez: abra o programa → **Minhas telas** → **Identificar** → **Meu
 
 **Funciona com Epic, GOG, app Xbox, emuladores?** Sim. Em **Meus jogos › Adicionar outro jogo**, escolha o `.exe` do jogo ou o atalho que o próprio launcher cria na área de trabalho (`.lnk` ou `.url`).
 
-**O jogo ainda abriu na tela errada.** Edite o jogo e ligue **"Desligar as outras telas enquanto o jogo estiver aberto"**. Alguns jogos também guardam a tela nas próprias configurações de vídeo: depois de abrir uma vez na tela certa, confira lá.
+**O jogo ainda abriu na tela errada.** Alguns jogos (muitos feitos em Unity) lembram sozinhos a última tela e ignoram a tela principal. Edite o jogo e ligue **"Mover a janela do jogo para esta tela depois que ele abrir"** (só em jogos sem anticheat) ou **"Desligar as outras telas enquanto o jogo estiver aberto"**. Vale também conferir as configurações de vídeo do próprio jogo.
 
 **Como ele sabe que o jogo fechou?** Na primeira vez, ele mostra os programas que abriram junto com o jogo (ex.: `eldenring.exe`) e você clica no certo. Daí para frente, quando esse programa some da lista, ele devolve as telas em poucos segundos. Se preferir, escolha "Só quando eu clicar em Restaurar".
 

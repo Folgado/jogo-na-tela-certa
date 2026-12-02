@@ -145,6 +145,14 @@ class Partida:
     def _ev_viu_jogo(self, nome):
         self.status(t("Game running ({p}). Waiting for it to close…", "Jogo aberto ({p}). Esperando ele fechar…", p=nome))
 
+    def _ev_janela(self, resultado):
+        if resultado == "movida":
+            self.status(t("I moved the game window to the right screen.", "Levei a janela do jogo para a tela certa."))
+        elif resultado in ("falhou", "sem_janela", "erro"):
+            self._balao(t("I couldn't move the game window", "Não consegui mover a janela do jogo"),
+                        t("Try Win+Shift+← or → with the game in front. Some games in full screen can't be moved.",
+                          "Tente Win+Shift+← ou → com o jogo na frente. Alguns jogos em tela cheia não se deixam mover."))
+
     def _ev_nao_apareceu(self, _):
         self._balao(t("I didn't see the game open", "Não vi o jogo abrir"),
                     t("When you're done, right-click this icon › Restore my screens now.",

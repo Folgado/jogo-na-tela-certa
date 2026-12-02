@@ -109,7 +109,7 @@ def novo_perfil(nome: str, tipo: str, alvo: str, tela: str, nome_tela: str = "")
     if tipo not in ("steam", "arquivo"):
         raise ValueError("tipo inválido")
     return {"id": uuid.uuid4().hex[:12], "nome": (nome.strip() or "Jogo")[:100], "tipo": tipo, "alvo": alvo,
-            "tela": tela, "nome_tela": nome_tela, "tornar_principal": True, "desligar_outras": False,
+            "tela": tela, "nome_tela": nome_tela, "tornar_principal": True, "desligar_outras": False, "mover_janela": False,
             "fim": "processo", "processo": "", "criado": datetime.now().isoformat(timespec="seconds")}
 
 

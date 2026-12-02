@@ -200,9 +200,20 @@ class App(tk.Tk):
                                            "A tela escolhida para {j} ({t}) não está conectada agora. Edite o jogo e escolha "
                                            "outra tela.", j=perfil["nome"], t=perfil.get("nome_tela") or "?"))
             return
+        if not perfil.get("tornar_principal", True) and not perfil.get("desligar_outras") and not perfil.get("mover_janela"):
+            if messagebox.askyesno(NOME, t("“{j}” is set not to change anything (all options under “While the game is "
+                                           "open” are off), so it would open wherever it wants.\n\nEdit the game now?",
+                                           "“{j}” está configurado para não mudar nada (todas as opções em “Enquanto o "
+                                           "jogo estiver aberto” estão desmarcadas), então ele abriria onde quisesse.\n\n"
+                                           "Editar o jogo agora?", j=perfil["nome"])):
+                from .paginas.jogos import FormJogo
+                self.ir("jogos")
+                FormJogo(self.paginas["jogos"], dict(perfil))
+            return
         if so_testar and not perfil.get("tornar_principal", True) and not perfil.get("desligar_outras"):
-            messagebox.showinfo(NOME, t("This game is set not to change the screens, so there's nothing to test.",
-                                        "Este jogo está configurado para não mudar as telas, então não há o que testar."))
+            messagebox.showinfo(NOME, t("This game only moves its own window, which needs the game open. Use ▶ Play to try it.",
+                                        "Este jogo só move a própria janela, o que precisa do jogo aberto. Use ▶ Jogar para "
+                                        "experimentar."))
             return
         p = Partida(self, dict(perfil), self.perfis, self.cfg, self.bandeja, str(self.icone), self._fim_partida,
                     so_testar=so_testar, status=self.status_msg)

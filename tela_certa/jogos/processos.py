@@ -38,26 +38,37 @@ class PROCESSENTRY32W(ctypes.Structure):
                 ("szExeFile", ctypes.c_wchar * 260)]
 
 
-def nomes_abertos() -> set[str]:
-    """Nomes (em minúsculas) de todos os executáveis abertos agora."""
+def foto() -> list[tuple[int, str]]:
+    """(pid, nome em minúsculas) de todos os executáveis abertos agora — só a lista do Windows, nada é aberto."""
     k = "kernel32"
-    foto = fn(k, "CreateToolhelp32Snapshot", HANDLE, DWORD, DWORD)(TH32CS_SNAPPROCESS, 0)
-    if not foto or foto == INVALID_HANDLE:
+    h = fn(k, "CreateToolhelp32Snapshot", HANDLE, DWORD, DWORD)(TH32CS_SNAPPROCESS, 0)
+    if not h or h == INVALID_HANDLE:
         raise OSError(ctypes.get_last_error(), "CreateToolhelp32Snapshot")
-    res: set[str] = set()
+    res: list[tuple[int, str]] = []
     try:
         e = PROCESSENTRY32W()
         e.dwSize = ctypes.sizeof(PROCESSENTRY32W)
         primeiro = fn(k, "Process32FirstW", BOOL, HANDLE, ctypes.POINTER(PROCESSENTRY32W))
         proximo = fn(k, "Process32NextW", BOOL, HANDLE, ctypes.POINTER(PROCESSENTRY32W))
-        ok = primeiro(foto, ctypes.byref(e))
+        ok = primeiro(h, ctypes.byref(e))
         while ok:
             if e.szExeFile:
-                res.add(e.szExeFile.lower())
-            ok = proximo(foto, ctypes.byref(e))
+                res.append((int(e.th32ProcessID), e.szExeFile.lower()))
+            ok = proximo(h, ctypes.byref(e))
     finally:
-        fn(k, "CloseHandle", BOOL, HANDLE)(foto)
+        fn(k, "CloseHandle", BOOL, HANDLE)(h)
     return res
+
+
+def nomes_abertos() -> set[str]:
+    """Nomes (em minúsculas) de todos os executáveis abertos agora."""
+    return {nome for _, nome in foto()}
+
+
+def pids(nome: str) -> set[int]:
+    """Números (PID) dos programas abertos com este nome — usados só para achar a janela do jogo."""
+    nome = nome.lower()
+    return {pid for pid, n in foto() if n == nome}
 
 
 def esta_aberto(nome: str) -> bool:

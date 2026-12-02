@@ -15,6 +15,7 @@ from typing import Callable
 from .. import dados as D
 from ..telas import displayconfig as DC
 from ..win import HWND, fn
+from . import janela as J
 from . import processos as P
 from . import steam
 
@@ -71,6 +72,7 @@ class Funcoes:
     agora: Callable[[], float] = time.monotonic
     pendente_guardar: Callable[[dict, str], None] = D.guardar_pendente
     pendente_limpar: Callable[[], None] = D.limpar_pendente
+    mover_janela: Callable[[str, str, threading.Event], str] = J.levar_para_tela
 
 
 @dataclass
@@ -94,6 +96,8 @@ class Sessao:
         self._confirmado = False
         self.processo = self.perfil.get("processo") or ""
         self.visto = False               # o jogo já apareceu na lista de processos
+        self._movendo = False            # já começou a levar a janela do jogo para a tela certa
+        self._parar_mover = threading.Event()
         self.antes: set[str] = set()
 
     # ------------------------------------------------ comandos vindos da interface/bandeja
@@ -153,8 +157,10 @@ class Sessao:
                 if not self._esperar_resposta():
                     self._restaurar()
                     return
-        elif self.so_testar:
-            self._avisar("sem_mudanca")
+        else:
+            D.registrar(f"telas sem mudança para {self.perfil['nome']} (a tela já é a principal ou as opções estão desligadas)")
+            if self.so_testar:
+                self._avisar("sem_mudanca")
         if self.so_testar:
             return   # "Manter": continua mudado; "Restaurar minhas telas agora" desfaz (o pendente ficou guardado)
         if self.processo:
@@ -207,6 +213,7 @@ class Sessao:
                         self._avisar("viu_jogo", self.processo)
                     self.visto = True
                     sumiu = 0
+                    self._comecar_a_mover()
                 elif self.visto:
                     sumiu += 1
                     if sumiu >= SUMIU_VEZES:
@@ -219,11 +226,29 @@ class Sessao:
         else:
             while not self._dormir(1.0):
                 pass
+        self._parar_mover.set()
         if self._desistir.is_set() and not self._parar.is_set():
             D.registrar("parou de esperar o jogo (telas não restauradas)")
             return
         if self.mudou:
             self._restaurar()
+
+    def _comecar_a_mover(self) -> None:
+        """Opção "Mover a janela do jogo para esta tela": uma vez por partida, numa thread própria."""
+        if self._movendo or not self.perfil.get("mover_janela") or not self.processo:
+            return
+        self._movendo = True
+
+        def tarefa():
+            try:
+                r = self.f.mover_janela(self.processo, self.perfil["tela"], self._parar_mover)
+            except Exception as ex:   # mover a janela é extra: um erro aqui não pode atrapalhar a partida
+                D.registrar("mover janela", ex)
+                r = "erro"
+            D.registrar(f"mover janela de {self.perfil['nome']}: {r}")
+            self._avisar("janela", r)
+
+        threading.Thread(target=tarefa, daemon=True, name="mover-janela").start()
 
     def _restaurar(self) -> None:
         if not self.original:

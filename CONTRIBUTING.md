@@ -16,7 +16,8 @@ still open on the wrong screen.
 6. **No shell**: never `shell=True`, `os.system` or `cmd /c`, never build commands from strings. Windows tools are called
    with an argument list and their full path; games are opened with `ShellExecuteW`.
 7. **Never touch games**: no `OpenProcess`, no reading or writing other processes' memory, no injection, no hooks, no
-   overlays, no moving the game window (`SetWindowPos`), no changing game files. Only process *names* from a snapshot.
+   overlays, no changing game files. Only process *names* (and PIDs) from a snapshot. Moving the game window
+   (`SetWindowPos`) exists only in `tela_certa/jogos/janela.py`, behind a per-game option that is off by default.
 
 `tests/test_idioma.py` checks several of these rules automatically.
 

@@ -19,10 +19,10 @@
 Windows has no "open this game on this screen" option, and every game has a different trick (or none). What works for most games is **making the right screen the main one before the game starts, and switching back afterwards**. Game on the Right Screen does that for you:
 
 1. 💾 **Saves** how your screens are right now (main screen, positions, resolution).
-2. 🖥 **Makes the chosen screen the main one** (or, for stubborn games, **turns the other screens off** while the game is open).
+2. 🖥 **Makes the chosen screen the main one, only while the game is open** (or, for stubborn games, **turns the other screens off** during that time).
 3. ▶ **Starts the game** (Steam, Epic, GOG, Xbox app, emulators, any `.exe` or shortcut).
 4. 👀 **Waits for the game to close** — only by looking at the program's name in Windows' process list.
-5. ↩ **Puts your screens back** and tells you: "Your screens are back as they were".
+5. ↩ **Puts your screens back**: your original main screen is the main one again and any screen that was turned off comes back on. It tells you: "Your screens are back as they were".
 
 Also:
 
@@ -70,7 +70,7 @@ First time: open the program → **My screens** → **Identify** → **My games*
 
 ## FAQ
 
-**Does it work with anti-cheat games?** Yes. It never touches the game: it doesn't open the game's process, read memory, inject anything, move the game window or change its files. It only switches Windows' main display (as you would in Settings) and looks at the program **name** in the list of running programs.
+**Does it work with anti-cheat games?** Yes. By default it never touches the game: it doesn't open the game's process, read memory, inject anything or change its files. It only switches Windows' main display (as you would in Settings) and looks at the program **name** in the list of running programs. The one exception is the **"Move the game window"** option, which is off by default: it moves the game's window (like dragging it with the mouse), so **don't use it in online games with anti-cheat**.
 
 **Does it need administrator rights?** No. Nothing in the program asks for administrator.
 
@@ -78,7 +78,7 @@ First time: open the program → **My screens** → **Identify** → **My games*
 
 **Does it work with Epic, GOG, the Xbox app, emulators?** Yes. In **My games › Add another game**, choose the game's `.exe` or the shortcut the launcher created on your desktop (`.lnk` or `.url`).
 
-**The game still opened on the wrong screen.** Edit the game and turn on **"Turn the other screens off"**. Some games also store the screen in their own video settings: after opening once on the right screen, check there.
+**The game still opened on the wrong screen.** Some games (many made with Unity) remember the last screen by themselves and ignore the main screen. Edit the game and turn on **"Move the game window to this screen after it opens"** (only for games without anti-cheat) or **"Turn the other screens off"**. Also check the game's own video settings.
 
 **How does it know the game closed?** The first time, it shows the programs that opened with the game (e.g. `eldenring.exe`) and you click the right one. From then on, when that program disappears from the list, it restores your screens within a few seconds. You can also choose "Only when I click Restore".
 
