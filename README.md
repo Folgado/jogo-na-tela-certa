@@ -19,10 +19,10 @@
 Windows has no "open this game on this screen" option, and every game has a different trick (or none). What works for most games is **making the right screen the main one before the game starts, and switching back afterwards**. Game on the Right Screen does that for you:
 
 1. 💾 **Saves** how your screens are right now (main screen, positions, resolution).
-2. 🖥 **Makes the chosen screen the main one** (or, for stubborn games, **turns the other screens off** while the game is open).
+2. 🖥 **Makes the chosen screen the main one, only while the game is open** (or, for stubborn games, **turns the other screens off** during that time).
 3. ▶ **Starts the game** (Steam, Epic, GOG, Xbox app, emulators, any `.exe` or shortcut).
 4. 👀 **Waits for the game to close** — only by looking at the program's name in Windows' process list.
-5. ↩ **Puts your screens back** and tells you: "Your screens are back as they were".
+5. ↩ **Puts your screens back**: your original main screen is the main one again and any screen that was turned off comes back on. It tells you: "Your screens are back as they were".
 
 Also:
 

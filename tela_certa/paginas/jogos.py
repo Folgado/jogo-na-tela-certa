@@ -26,6 +26,10 @@ class PaginaJogos(tk.Frame):
                    command=self.adicionar_outro).pack(side="left", padx=8)
         self.lista = ListaRolavel(self)
         self.lista.pack(fill="both", expand=True)
+        dica(self, t("The main screen only changes while the game is open. When the game closes, your original main "
+                     "screen is the main one again — by itself.",
+                     "A tela principal só muda enquanto o jogo estiver aberto. Quando o jogo fechar, a sua tela principal "
+                     "de antes volta a ser a principal — sozinha."))
         dica(self, t("🧪 Test applies the screens for 15 seconds without opening the game. If you don't click Keep, "
                      "everything goes back by itself.",
                      "🧪 Testar aplica as telas por 15 segundos sem abrir o jogo. Se você não clicar em Manter, tudo volta "
@@ -63,7 +67,7 @@ class PaginaJogos(tk.Frame):
             if p.get("desligar_outras"):
                 partes.append(t("the other screens turn off", "as outras telas desligam"))
             elif p.get("tornar_principal", True):
-                partes.append(t("it becomes the main screen", "ela vira a principal"))
+                partes.append(t("it becomes the main screen until the game closes", "ela vira a principal até o jogo fechar"))
             if p.get("fim") == "processo":
                 partes.append(t("restores when {p} closes", "restaura quando {p} fechar", p=p["processo"]) if p.get("processo")
                               else t("finds out the game's program the first time", "descobre o programa do jogo na primeira vez"))
@@ -221,13 +225,18 @@ class FormJogo(tk.Toplevel):
         tk.Label(self, text=t("While the game is open", "Enquanto o jogo estiver aberto"), font=(FONTE, 10, "bold"),
                  bg=b).pack(anchor="w", pady=(12, 2))
         self.var_principal = tk.BooleanVar(value=perfil.get("tornar_principal", True) if perfil else True)
-        ttk.Checkbutton(self, text=t("Make this screen the main one (works for most games)",
-                                     "Tornar esta tela a principal (funciona na maioria dos jogos)"),
+        ttk.Checkbutton(self, text=t("Make this screen the main one while the game is open (works for most games)",
+                                     "Tornar esta tela a principal enquanto o jogo estiver aberto (funciona na maioria dos jogos)"),
                         variable=self.var_principal).pack(anchor="w")
         self.var_desligar = tk.BooleanVar(value=bool(perfil.get("desligar_outras")) if perfil else False)
-        ttk.Checkbutton(self, text=t("Turn the other screens off (for stubborn games)",
-                                     "Desligar as outras telas (para jogos teimosos)"),
+        ttk.Checkbutton(self, text=t("Turn the other screens off while the game is open (for stubborn games)",
+                                     "Desligar as outras telas enquanto o jogo estiver aberto (para jogos teimosos)"),
                         variable=self.var_desligar).pack(anchor="w")
+        tk.Label(self, text=t("↩ When the game closes, everything goes back as it was: your original main screen is the main "
+                              "one again and any screen that was turned off comes back on.",
+                              "↩ Quando o jogo fechar, tudo volta como estava: a sua tela principal de antes volta a ser a "
+                              "principal e as telas desligadas voltam a ligar."),
+                 font=(FONTE, 9), bg=b, fg=COR["verde"], wraplength=520, justify="left").pack(anchor="w", pady=(2, 0))
 
         tk.Label(self, text=t("How do I know the game closed?", "Como saber que o jogo fechou?"), font=(FONTE, 10, "bold"),
                  bg=b).pack(anchor="w", pady=(12, 2))

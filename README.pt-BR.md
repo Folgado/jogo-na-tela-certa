@@ -19,10 +19,10 @@
 O Windows não tem a opção "abrir este jogo nesta tela", e cada jogo tem um truque diferente (ou nenhum). O jeito que funciona na maioria dos jogos é **tornar a tela certa a principal antes de abrir o jogo e voltar depois**. O Jogo na Tela Certa faz isso sozinho:
 
 1. 💾 **Guarda** como suas telas estão agora (qual é a principal, posições, resolução).
-2. 🖥 **Torna a tela escolhida a principal** (ou, para jogos teimosos, **desliga as outras** enquanto o jogo estiver aberto).
+2. 🖥 **Torna a tela escolhida a principal só enquanto o jogo estiver aberto** (ou, para jogos teimosos, **desliga as outras** nesse tempo).
 3. ▶ **Abre o jogo** (Steam, Epic, GOG, app Xbox, emuladores, qualquer `.exe` ou atalho).
 4. 👀 **Espera o jogo fechar** — só olhando o nome do programa na lista do Windows.
-5. ↩ **Devolve as telas como estavam** e avisa: "Suas telas voltaram como estavam".
+5. ↩ **Devolve as telas como estavam**: a sua tela principal de antes volta a ser a principal e as telas desligadas voltam a ligar. Ele avisa: "Suas telas voltaram como estavam".
 
 Mais:
 
