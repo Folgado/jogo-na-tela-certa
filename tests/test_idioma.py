@@ -70,7 +70,10 @@ class RegrasDeCasa(unittest.TestCase):
     def test_nao_toca_em_processos_de_jogos(self):
         proibidas = ("OpenProcess", "ReadProcessMemory", "WriteProcessMemory", "VirtualAllocEx", "SetWindowsHookEx",
                      "CreateRemoteThread", "SetWindowPos", "MoveWindow", "TerminateProcess", "runas")
-        achou = [f"{a.name}: {p}" for a in ARQUIVOS for p in proibidas if p in a.read_text(encoding="utf-8")]
+        # só tela_certa/jogos/janela.py (opção desligada por padrão) pode mover a janela de um jogo
+        permitidas = {"janela.py": {"SetWindowPos"}}
+        achou = [f"{a.name}: {p}" for a in ARQUIVOS for p in proibidas
+                 if p in a.read_text(encoding="utf-8") and p not in permitidas.get(a.name, set())]
         self.assertEqual(achou, [])
 
 

@@ -68,6 +68,8 @@ class PaginaJogos(tk.Frame):
                 partes.append(t("the other screens turn off", "as outras telas desligam"))
             elif p.get("tornar_principal", True):
                 partes.append(t("it becomes the main screen until the game closes", "ela vira a principal até o jogo fechar"))
+            if p.get("mover_janela"):
+                partes.append(t("moves the game window there", "leva a janela do jogo para lá"))
             if p.get("fim") == "processo":
                 partes.append(t("restores when {p} closes", "restaura quando {p} fechar", p=p["processo"]) if p.get("processo")
                               else t("finds out the game's program the first time", "descobre o programa do jogo na primeira vez"))
@@ -232,6 +234,17 @@ class FormJogo(tk.Toplevel):
         ttk.Checkbutton(self, text=t("Turn the other screens off while the game is open (for stubborn games)",
                                      "Desligar as outras telas enquanto o jogo estiver aberto (para jogos teimosos)"),
                         variable=self.var_desligar).pack(anchor="w")
+        self.var_mover = tk.BooleanVar(value=bool(perfil.get("mover_janela")) if perfil else False)
+        ttk.Checkbutton(self, text=t("Move the game window to this screen after it opens (for games that remember the last "
+                                     "screen)",
+                                     "Mover a janela do jogo para esta tela depois que ele abrir (para jogos que lembram a "
+                                     "última tela)"),
+                        variable=self.var_mover).pack(anchor="w")
+        tk.Label(self, text=t("⚠ Don't use it in online games with anti-cheat: it moves the game's window, like dragging it with "
+                              "the mouse.",
+                              "⚠ Não use em jogos online com anticheat: ela move a janela do jogo, como arrastar com o "
+                              "mouse."),
+                 font=(FONTE, 9), bg=b, fg=COR["laranja"], wraplength=520, justify="left").pack(anchor="w", padx=(24, 0))
         tk.Label(self, text=t("↩ When the game closes, everything goes back as it was: your original main screen is the main "
                               "one again and any screen that was turned off comes back on.",
                               "↩ Quando o jogo fechar, tudo volta como estava: a sua tela principal de antes volta a ser a "
@@ -269,11 +282,17 @@ class FormJogo(tk.Toplevel):
         if not any(x.chave == tela for x in self.app.telas):
             messagebox.showwarning(NOME, t("Choose a screen.", "Escolha uma tela."), parent=self)
             return
-        if not self.var_principal.get() and not self.var_desligar.get():
-            messagebox.showwarning(NOME, t("Tick at least one option under “While the game is open”. With both off, the program "
-                                           "doesn't change anything and the game opens wherever it wants.",
-                                           "Marque pelo menos uma opção em “Enquanto o jogo estiver aberto”. Com as duas "
+        if not (self.var_principal.get() or self.var_desligar.get() or self.var_mover.get()):
+            messagebox.showwarning(NOME, t("Tick at least one option under “While the game is open”. With all of them off, the "
+                                           "program doesn't change anything and the game opens wherever it wants.",
+                                           "Marque pelo menos uma opção em “Enquanto o jogo estiver aberto”. Com todas "
                                            "desmarcadas, o programa não muda nada e o jogo abre onde quiser."), parent=self)
+            return
+        if self.var_mover.get() and self.var_fim.get() != "processo":
+            messagebox.showwarning(NOME, t("To move the game window I need to know the game's program: choose “By the game's "
+                                           "program name” below.",
+                                           "Para mover a janela do jogo eu preciso saber qual é o programa do jogo: escolha "
+                                           "“Pelo nome do programa do jogo” abaixo."), parent=self)
             return
         if proc and not D.processo_valido(proc):
             messagebox.showwarning(NOME, t("The program must be just a file name ending in .exe (e.g. eldenring.exe).",
@@ -282,7 +301,8 @@ class FormJogo(tk.Toplevel):
             return
         p = self.perfil or D.novo_perfil(nome, self.tipo, self.alvo, tela)
         p.update(nome=nome[:100], tela=tela, nome_tela=self.app.nome_tela(tela), tornar_principal=self.var_principal.get(),
-                 desligar_outras=self.var_desligar.get(), fim=self.var_fim.get(), processo=proc)
+                 desligar_outras=self.var_desligar.get(), mover_janela=self.var_mover.get(),
+                 fim=self.var_fim.get(), processo=proc)
         try:
             (self.app.perfis.atualizar if self.perfil else self.app.perfis.adicionar)(p)
         except ValueError:

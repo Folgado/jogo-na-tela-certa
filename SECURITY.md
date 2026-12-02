@@ -11,9 +11,12 @@ You should get a reply within a few days.
 - **Never asks for administrator** rights and never elevates itself. Changing the main display with
   `SetDisplayConfig` doesn't need it.
 - **Never touches games**: it doesn't open other processes (`OpenProcess`), read or write their memory, inject code,
-  install hooks, draw overlays, move or resize game windows, or change game files. To know when a game closed it only
-  reads the *names* in a process snapshot (`CreateToolhelp32Snapshot` + `Process32FirstW/NextW`). Anti-cheat systems
-  have nothing to see.
+  install hooks, draw overlays or change game files. To know when a game closed it only reads the *names* in a process
+  snapshot (`CreateToolhelp32Snapshot` + `Process32FirstW/NextW`).
+- **The one opt-in exception**: the per-game option "Move the game window to this screen after it opens" (off by
+  default) finds the game's window by its process ID (`EnumWindows` + `GetWindowThreadProcessId`) and moves it with
+  `SetWindowPos` — the same as dragging it with the mouse. Only `tela_certa/jogos/janela.py` does this, and a test
+  enforces it. The interface warns not to use it in online games with anti-cheat.
 - **Never runs commands through a shell**: no `shell=True`, `os.system` or `cmd /c`. Games are started with
   `ShellExecuteW` (fixed verb `open`, the path as a separate argument — like a double-click). Steam games use
   `steam://rungameid/<appid>` and the appid is validated as digits only. External tools (`git`, `powershell` for

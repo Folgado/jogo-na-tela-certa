@@ -87,6 +87,7 @@ class Mundo:
         self.abertos_agora = set()
         self.pendente = None
         self.abriu = []
+        self.movidas = []
 
     def funcoes(self):
         def aplicar(lay):
@@ -103,7 +104,8 @@ class Mundo:
                          principal_alternativo=lambda lay, c: 1, abrir=lambda p: self.abriu.append(p["nome"]),
                          abertos=lambda: set(self.abertos_agora),
                          pendente_guardar=lambda d, m: setattr(self, "pendente", d),
-                         pendente_limpar=lambda: setattr(self, "pendente", None))
+                         pendente_limpar=lambda: setattr(self, "pendente", None),
+                         mover_janela=lambda proc, tela, parar: (self.movidas.append((proc, tela)), "movida")[1])
 
 
 def esperar_evento(fila: queue.Queue, tipo: str, limite=8.0):
@@ -244,6 +246,40 @@ class SessaoDeJogo(unittest.TestCase):
         self.assertEqual(mundo.restauros, [])
         mundo.abertos_agora = set()
         esperar_evento(s.eventos, "restaurado")
+
+    def test_mover_janela_uma_vez_quando_o_jogo_aparece(self):
+        mundo, p, original = self.novo(mover_janela=True)
+        s = I.Sessao(p, f=mundo.funcoes())
+        s.iniciar()
+        mundo.abertos_agora = {"cs2.exe"}
+        ev = esperar_evento(s.eventos, "janela")
+        self.assertEqual(ev[1], "movida")
+        time.sleep(0.2)
+        self.assertEqual(mundo.movidas, [("cs2.exe", p["tela"])])
+        mundo.abertos_agora = set()
+        esperar_evento(s.eventos, "restaurado")
+
+    def test_sem_a_opcao_nao_mexe_na_janela(self):
+        mundo, p, original = self.novo()
+        s = I.Sessao(p, f=mundo.funcoes())
+        s.iniciar()
+        mundo.abertos_agora = {"cs2.exe"}
+        esperar_evento(s.eventos, "viu_jogo")
+        mundo.abertos_agora = set()
+        esperar_evento(s.eventos, "restaurado")
+        self.assertEqual(mundo.movidas, [])
+
+    def test_so_mover_sem_mudar_telas(self):
+        mundo, p, original = self.novo(mover_janela=True, tornar_principal=False)
+        s = I.Sessao(p, f=mundo.funcoes())
+        s.iniciar()
+        esperar_evento(s.eventos, "aberto")
+        self.assertEqual(mundo.aplicados, [])
+        mundo.abertos_agora = {"cs2.exe"}
+        esperar_evento(s.eventos, "janela")
+        mundo.abertos_agora = set()
+        esperar_evento(s.eventos, "fim")
+        self.assertEqual(mundo.restauros, [])
 
 
 if __name__ == "__main__":
